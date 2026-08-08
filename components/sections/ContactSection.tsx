@@ -9,11 +9,11 @@ export default function ContactSection() {
       <div className="container px-4 md:px-6 text-center relative z-10 mx-auto">
         <div className="max-w-4xl mx-auto space-y-6 md:space-y-10">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-            Let's Build the Future Together
+            Talking shop is welcome
           </h2>
           <p className="text-lg md:text-xl lg:text-2xl text-gray-300 leading-relaxed">
-            Interested in collaboration, research opportunities, or discussing AI innovations? I'd love to connect
-            and explore how we can work together to create something amazing.
+            If you are working on evaluation, constrained autonomy, or getting document pipelines to behave
+            in production, I am glad to compare notes.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 md:gap-6 justify-center items-center">
             <Link href="mailto:nora@youtiva.com">

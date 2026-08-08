@@ -1,32 +1,48 @@
-import type { Metadata } from 'next'
-import './globals.css'
+import type { Metadata } from "next"
+import "./globals.css"
 
 export const metadata: Metadata = {
-  title: 'Nora Ekramy - AI Engineer & Researcher',
-  description: 'AI Engineer & Co-founder at Youtive. Specializing in Machine Learning, NLP, Generative AI, and innovative AI solutions. 30+ satisfied clients with 5-star ratings.',
-  keywords: 'AI Engineer, Machine Learning, NLP, Generative AI, Brain-Computer Interface, Data Science, Nora Ekramy',
-  authors: [{ name: 'Nora Ekramy' }],
-  creator: 'Nora Ekramy',
-  publisher: 'Nora Ekramy',
-  robots: 'index, follow',
+  metadataBase: new URL("https://noraekramy.com"),
+  title: {
+    default: "Nora Ekramy — Applied AI Engineer",
+    template: "%s — Nora Ekramy",
+  },
+  description:
+    "Applied AI engineer and Co-Founder at Youtiva. Building production AI systems: document intelligence, retrieval, LLM orchestration with validation and human review, and evaluation infrastructure.",
+  keywords: [
+    "Applied AI Engineer",
+    "AI Engineer",
+    "Nora Ekramy",
+    "Youtiva",
+    "LLM systems",
+    "Document intelligence",
+    "AI evaluation",
+  ],
+  authors: [{ name: "Nora Ekramy Mohammed", url: "https://noraekramy.com" }],
+  creator: "Nora Ekramy",
+  robots: "index, follow",
   openGraph: {
-    title: 'Nora Ekramy - AI Engineer & Researcher',
-    description: 'AI Engineer & Co-founder at Youtive. Specializing in Machine Learning, NLP, Generative AI, and innovative AI solutions.',
-    url: 'https://noraekramy.com',
-    siteName: 'Nora Ekramy Portfolio',
-    type: 'website',
-    locale: 'en_US',
+    title: "Nora Ekramy — Applied AI Engineer",
+    description:
+      "Applied AI engineer and Co-Founder at Youtiva. Building production AI systems with evaluation and human review.",
+    url: "https://noraekramy.com",
+    siteName: "Nora Ekramy",
+    type: "website",
+    locale: "en_US",
+    images: [{ url: "/images/profile-enhanced.png", alt: "Nora Ekramy" }],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Nora Ekramy - AI Engineer & Researcher',
-    description: 'AI Engineer & Co-founder at Youtive. Specializing in Machine Learning, NLP, Generative AI, and innovative AI solutions.',
+    card: "summary_large_image",
+    title: "Nora Ekramy — Applied AI Engineer",
+    description:
+      "Applied AI engineer and Co-Founder at Youtiva. Building production AI systems with evaluation and human review.",
+    images: ["/images/profile-enhanced.png"],
   },
   alternates: {
-    canonical: 'https://noraekramy.com',
+    canonical: "https://noraekramy.com",
   },
   icons: {
-    icon: '/favicon.svg',
+    icon: "/favicon.svg",
   },
 }
 
@@ -37,9 +53,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <meta name="google-site-verification" content="your-verification-code" />
-      </head>
       <body>{children}</body>
     </html>
   )

@@ -55,7 +55,8 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-gray-400 leading-relaxed text-sm md:text-base">
-              AI & Machine Learning Engineer | CTO at Youtive. Experienced in AI-driven solutions, optimizing models and developing innovative AI systems.
+              Applied AI Engineer and Co-Founder at Youtiva. I design and build production AI systems —
+              retrieval, structured extraction, evaluation, and human review where it matters.
             </p>
             <div className="flex space-x-3 md:space-x-4">
               {socialLinks.map((social, index) => (

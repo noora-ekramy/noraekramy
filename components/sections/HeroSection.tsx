@@ -45,20 +45,20 @@ export default function HeroSection() {
                 className="w-fit mx-auto lg:mx-0 bg-purple-500/20 text-purple-300 border-purple-500/30 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-medium hover:bg-purple-500/30 transition-colors cursor-default"
               >
                 <Zap className="w-3 h-3 md:w-4 md:h-4 mr-1.5 md:mr-2" />
-                AI Engineer & Researcher
+                Applied AI Engineer
               </Badge>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-tight">
-                <span className="text-white">Building the</span>
+                <span className="text-white">Nora Ekramy</span>
                 <br />
                 <span className="bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent animate-gradient">
-                  Future with AI
+                  Building AI you can trust
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 max-w-[600px] leading-relaxed mx-auto lg:mx-0">
-                Passionate AI engineer specializing in machine learning, deep learning, and cutting-edge AI
-                research. Transforming complex problems into intelligent solutions that make a real-world impact.
+                I design and build production AI systems end to end — retrieval, structured extraction,
+                evaluation, and human review where the cost of a wrong answer is high.
               </p>
             </div>
 
@@ -75,7 +75,7 @@ export default function HeroSection() {
                 </Button>
               </Link>
 
-              <Link href="/files/Nora-Ekramy-Mohammed-FlowCV-Resume-20250517.pdf" download="Nora-Ekramy-Resume.pdf">
+              <Link href="/files/Nora-Ekramy-Mohammed-FlowCV-Resume-20250517.pdf" target="_blank" rel="noopener noreferrer">
                 <Button
                   size="lg"
                   className="w-full sm:w-auto text-base md:text-lg px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-slate-700 to-slate-600 hover:from-slate-600 hover:to-slate-500 border-2 border-slate-500/50 hover:border-slate-400/70 text-white shadow-xl shadow-slate-500/20 hover:shadow-slate-500/30 transition-all duration-300 hover:scale-105 hover:-translate-y-1"
