@@ -3,7 +3,10 @@
 import { Button } from "@/components/ui/button"
 import { Brain, ArrowRight, Menu, X, Github, Linkedin, Mail } from "lucide-react"
 import Link from "next/link"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion"
+import ScrollProgress from "@/components/motion/ScrollProgress"
+import { duration, ease } from "@/lib/motion"
 
 // Custom Kaggle icon component since it's not in lucide-react
 const KaggleIcon = ({ className }: { className?: string }) => (
@@ -29,11 +32,59 @@ const ResearchGateIcon = ({ className }: { className?: string }) => (
   </svg>
 )
 
+const navItems = ["About", "Projects", "Publications", "Experience", "Blog"]
+
+/**
+ * Tracks which section is currently under the header, so the nav indicator can
+ * follow the reader. One observer for all sections rather than a scroll
+ * handler doing offset maths on every frame.
+ */
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState<string | null>(null)
+
+  useEffect(() => {
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((node): node is HTMLElement => node !== null)
+
+    if (sections.length === 0) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (visible) setActive(visible.target.id)
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: [0, 0.25, 0.5, 1] },
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [ids])
+
+  return active
+}
+
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const { scrollY } = useScroll()
+  const active = useActiveSection(navItems.map((item) => item.toLowerCase()))
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest > 24)
+  })
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-slate-950/80 backdrop-blur-xl supports-[backdrop-filter]:bg-slate-950/60">
+    <header
+      className={`sticky top-0 z-50 w-full border-b backdrop-blur-xl transition-colors duration-500 ${
+        scrolled
+          ? "border-white/15 bg-slate-950/90 supports-[backdrop-filter]:bg-slate-950/80"
+          : "border-white/5 bg-slate-950/40 supports-[backdrop-filter]:bg-slate-950/25"
+      }`}
+    >
+      <ScrollProgress />
       <div className="container flex h-16 md:h-20 items-center justify-between px-4 md:px-6 mx-auto">
         <Link href="/" className="flex items-center space-x-2 md:space-x-3 group">
           <div className="relative">
@@ -51,17 +102,36 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-6 lg:space-x-8">
-          {["About", "Projects", "Publications", "Experience", "Blog"].map((item) => (
-            <Link
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="relative text-sm font-medium text-gray-300 hover:text-white transition-colors group"
-            >
-              {item}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-500 to-blue-500 group-hover:w-full transition-all duration-300"></span>
-            </Link>
-          ))}
+        <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+          {navItems.map((item) => {
+            const id = item.toLowerCase()
+            const isActive = active === id
+            return (
+              // Plain anchor, not next/link: a hash href through the router
+              // triggers a navigation that scrolls to the top before landing
+              // on the section.
+              <a
+                key={item}
+                href={`#${id}`}
+                aria-current={isActive ? "true" : undefined}
+                className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors group ${
+                  isActive ? "text-white" : "text-gray-300 hover:text-white"
+                }`}
+              >
+                {/* Shared layoutId means the pill slides between links rather
+                    than appearing and disappearing. */}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active"
+                    className="absolute inset-0 rounded-lg bg-white/10"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="relative z-10">{item}</span>
+                <span className="absolute bottom-1 left-3 right-3 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-purple-500 to-blue-500 transition-transform duration-300 group-hover:scale-x-100" />
+              </a>
+            )
+          })}
         </nav>
 
         {/* Enhanced CTA Button and Social Links */}
@@ -104,16 +174,18 @@ export default function Header() {
             </Link>
           </div>
 
-          <Link href="mailto:nora@youtiva.com">
-            <Button className="hidden sm:flex relative overflow-hidden bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-4 md:px-6 py-2 md:py-3 rounded-xl shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-all duration-300 hover:scale-105 text-sm md:text-base">
+          <Button
+            asChild
+            className="hidden sm:flex relative overflow-hidden bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-4 md:px-6 py-2 md:py-3 h-auto rounded-xl shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-all duration-300 hover:scale-105 text-sm md:text-base"
+          >
+            <a href="mailto:nora@youtiva.com">
               <span className="relative z-10 flex items-center">
                 <span className="hidden md:inline">Contact Me</span>
                 <span className="md:hidden">Contact</span>
                 <ArrowRight className="ml-1 md:ml-2 h-3 w-3 md:h-4 md:w-4" />
               </span>
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
-            </Button>
-          </Link>
+            </a>
+          </Button>
 
           {/* Mobile menu button */}
           <Button
@@ -128,30 +200,41 @@ export default function Header() {
       </div>
 
       {/* Mobile Navigation */}
+      <AnimatePresence initial={false}>
       {isMenuOpen && (
-        <div className="md:hidden border-t border-white/10 bg-slate-950/95 backdrop-blur-xl">
+        <motion.div
+          key="mobile-nav"
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: "auto", opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={{ duration: duration.fast, ease: ease.inOut }}
+          className="md:hidden overflow-hidden border-t border-white/10 bg-slate-950/95 backdrop-blur-xl"
+        >
           <nav className="container px-4 py-4 space-y-3 mx-auto">
-            {["About", "Projects", "Publications", "Experience", "Blog"].map((item) => (
-              <Link
+            {navItems.map((item) => (
+              <a
                 key={item}
                 href={`#${item.toLowerCase()}`}
                 className="block text-gray-300 hover:text-white transition-colors py-3 text-base font-medium border-b border-slate-800/50 last:border-b-0"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {item}
-              </Link>
+              </a>
             ))}
             
             {/* Mobile Contact Button */}
             <div className="pt-4">
-              <Link href="mailto:nora@youtiva.com">
-                <Button className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold py-3 rounded-xl shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-all duration-300">
+              <Button
+                asChild
+                className="w-full h-auto bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold py-3 rounded-xl shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-all duration-300"
+              >
+                <a href="mailto:nora@youtiva.com" onClick={() => setIsMenuOpen(false)}>
                   <span className="flex items-center justify-center">
                     Contact Me
                     <Mail className="ml-2 h-4 w-4" />
                   </span>
-                </Button>
-              </Link>
+                </a>
+              </Button>
             </div>
             
             {/* Mobile Social Links */}
@@ -192,8 +275,9 @@ export default function Header() {
               </Link>
             </div>
           </nav>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </header>
   )
 } 

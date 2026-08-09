@@ -91,4 +91,46 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Anchor targets must clear the sticky header. */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Decorative waveform drift behind the research card. Carries no data. */
+@keyframes trace-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-trace-drift {
+  animation: trace-drift 40s linear infinite;
+}
+
+/*
+ * Reduced motion. Framer handles its own components through MotionConfig;
+ * this covers the CSS animations and transitions it does not own.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
