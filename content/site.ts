@@ -55,7 +55,10 @@ export const roles = [
     period: "Oct 2023 — present",
     summary:
       "Top Rated on Upwork with a 100% job success rate. Natural-language interfaces over business data, predictive modelling, and computer vision for international clients.",
-    highlights: [],
+    highlights: [
+      "Delivered AI and machine learning projects spanning natural-language interfaces over business data, predictive modelling, and computer vision.",
+      "Built a natural-language analytics service that generates and executes pandas code against client datasets to answer business questions.",
+    ],
   },
   {
     company: "RadicalX AI",
@@ -63,7 +66,9 @@ export const roles = [
     period: "Oct 2023 — Jan 2024",
     summary:
       "Developed and optimized models for career-coaching and integrity-monitoring products using OpenAI APIs and TensorFlow.",
-    highlights: [],
+    highlights: [
+      "Worked on career-coaching and integrity-monitoring products using OpenAI APIs and TensorFlow.",
+    ],
   },
 ] as const
 
@@ -87,7 +92,6 @@ export const publication = {
   doi: "10.3217/978-3-99161-014-4-085",
   doiUrl: "https://doi.org/10.3217/978-3-99161-014-4-085",
   pdfPath: "/files/9th_bci_conference_085.pdf",
-  authorNote: "Fourth of five authors",
   authors:
     "Norhan Abdelhafez, Manal Tantawy, Abdelrahman Sayed, Nora Ekramy, Mohammed Nour-Eldin",
   summary:

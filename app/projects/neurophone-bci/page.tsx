@@ -47,7 +47,7 @@ export default function NeurophoneBCI() {
               </div>
               <div className="flex items-center space-x-2">
                 <Zap className="h-4 w-4" />
-                <span>{publication.authorNote}</span>
+                <span>{publication.publisher}</span>
               </div>
             </div>
 
@@ -92,7 +92,7 @@ export default function NeurophoneBCI() {
                   <h3 className="text-xl font-semibold text-white">My contribution</h3>
                 </div>
                 <p className="text-gray-300 leading-relaxed">
-                  EEG data collection, signal preprocessing, and CNN training — fourth of five authors on the paper.
+                  EEG data collection, signal preprocessing, and CNN training on a co-authored paper.
                 </p>
               </CardContent>
             </Card>
