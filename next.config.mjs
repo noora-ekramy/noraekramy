@@ -12,6 +12,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/files/Nora-Ekramy-Mohammed-FlowCV-Resume-20250517.pdf",
+        destination: "/",
+        permanent: false,
+      },
+      {
         source: "/blog/ai-trends-2024",
         destination: "/writing/propose-anything-commit-nothing",
         permanent: true,

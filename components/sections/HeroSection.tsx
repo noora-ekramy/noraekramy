@@ -13,7 +13,6 @@ import {
   Database,
   Cpu,
   Network,
-  Download,
 } from "lucide-react"
 
 // Custom Kaggle icon component since it's not in lucide-react
@@ -75,14 +74,14 @@ export default function HeroSection() {
                 </Button>
               </Link>
 
-              <Link href="/files/Nora-Ekramy-Mohammed-FlowCV-Resume-20250517.pdf" target="_blank" rel="noopener noreferrer">
+              <Link href="#blog">
                 <Button
                   size="lg"
                   className="w-full sm:w-auto text-base md:text-lg px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-slate-700 to-slate-600 hover:from-slate-600 hover:to-slate-500 border-2 border-slate-500/50 hover:border-slate-400/70 text-white shadow-xl shadow-slate-500/20 hover:shadow-slate-500/30 transition-all duration-300 hover:scale-105 hover:-translate-y-1"
                 >
                   <span className="flex items-center justify-center">
-                    <Download className="mr-2 h-4 w-4 md:h-5 md:w-5" />
-                    Download Resume
+                    Read Writing
+                    <ArrowRight className="ml-2 h-4 w-4 md:h-5 md:w-5" />
                   </span>
                 </Button>
               </Link>

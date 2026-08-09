@@ -26,7 +26,11 @@ export const site = {
     email: "mailto:nora@youtiva.com",
   },
 
-  resumePath: "/files/Nora-Ekramy-Mohammed-FlowCV-Resume-20250517.pdf",
+  /**
+   * Public resume is intentionally unset until a current PDF is provided.
+   * The May 2025 FlowCV file must not be linked from the site.
+   */
+  resumePath: null as string | null,
 } as const
 
 export const roles = [
