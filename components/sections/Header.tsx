@@ -32,7 +32,10 @@ const ResearchGateIcon = ({ className }: { className?: string }) => (
   </svg>
 )
 
-const navItems = ["About", "Projects", "Publications", "Experience", "Blog"]
+const navItems = ["About", "Projects", "Open Source", "Publications", "Experience", "Blog"]
+
+/** Section id for a nav label: "Open Source" -> "open-source". */
+const sectionId = (item: string) => item.toLowerCase().replace(/\s+/g, "-")
 
 /**
  * Tracks which section is currently under the header, so the nav indicator can
@@ -70,7 +73,7 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { scrollY } = useScroll()
-  const active = useActiveSection(navItems.map((item) => item.toLowerCase()))
+  const active = useActiveSection(navItems.map(sectionId))
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 24)
@@ -104,7 +107,7 @@ export default function Header() {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
           {navItems.map((item) => {
-            const id = item.toLowerCase()
+            const id = sectionId(item)
             const isActive = active === id
             return (
               // Plain anchor, not next/link: a hash href through the router
@@ -214,7 +217,7 @@ export default function Header() {
             {navItems.map((item) => (
               <a
                 key={item}
-                href={`#${item.toLowerCase()}`}
+                href={`#${sectionId(item)}`}
                 className="block text-gray-300 hover:text-white transition-colors py-3 text-base font-medium border-b border-slate-800/50 last:border-b-0"
                 onClick={() => setIsMenuOpen(false)}
               >

@@ -2,6 +2,7 @@ import Header from "@/components/sections/Header"
 import HeroSection from "@/components/sections/HeroSection"
 import AboutSection from "@/components/sections/AboutSection"
 import ProjectsSection from "@/components/sections/ProjectsSection"
+import OpenSourceSection from "@/components/sections/OpenSourceSection"
 import PublicationsSection from "@/components/sections/PublicationsSection"
 import ExperienceSection from "@/components/sections/ExperienceSection"
 import ClientReviewsSection from "@/components/sections/ClientReviewsSection"
@@ -25,6 +26,7 @@ export default function AIEngineerPortfolio() {
         <HeroSection />
         <AboutSection />
         <ProjectsSection />
+        <OpenSourceSection />
         <PublicationsSection />
         <ExperienceSection />
         <ClientReviewsSection />

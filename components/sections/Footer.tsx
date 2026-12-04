@@ -80,6 +80,7 @@ export default function Footer() {
               links: [
                 { name: "About", href: "#about" },
                 { name: "Projects", href: "#projects" },
+                { name: "Open Source", href: "#open-source" },
                 { name: "Publications", href: "#publications" },
                 { name: "Experience", href: "#experience" }
               ]

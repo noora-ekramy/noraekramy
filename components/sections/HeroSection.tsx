@@ -47,15 +47,15 @@ import Link from "next/link"
  * place instead of being scattered across a dozen `delay-` classes.
  */
 const beat = {
-  badge: 0.15,
-  name: 0.3,
-  headline: 0.45,
-  copy: 0.62,
-  cta: 0.78,
-  social: 0.92,
-  photo: 0.35,
-  orbit: 0.7,
-  tiles: 0.95,
+  badge: 0,
+  name: 0.05,
+  headline: 0.12,
+  copy: 0.2,
+  cta: 0.28,
+  social: 0.36,
+  photo: 0.1,
+  orbit: 0.4,
+  tiles: 0.5,
 }
 
 const rise: Variants = {
@@ -63,7 +63,7 @@ const rise: Variants = {
   visible: (delay: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: duration.slow, ease: ease.out, delay },
+    transition: { duration: duration.base, ease: ease.out, delay },
   }),
 }
 

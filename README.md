@@ -1,133 +1,30 @@
-# Nora Ekramy - AI Engineer Portfolio
+# noraekramy.com
 
-Modern portfolio website showcasing AI engineering projects and research.
+Source for [noraekramy.com](https://noraekramy.com), the portfolio of Nora Ekramy, Applied AI Engineer.
 
-## Tech Stack
-- Next.js 14
-- Tailwind CSS
-- TypeScript
+The site carries case studies of production AI systems (client names omitted), writing on how those systems are designed, the NEUROPHONE BCI publication, and the open-source repos being built in public.
 
-## Getting Started
+## Where things live
+
+| Content | File |
+|---|---|
+| Identity, roles, skills, publication | `content/site.ts` |
+| Case studies | `content/work.ts` |
+| Writing | `content/writing.ts` |
+| Open-source repos and their status | `content/opensource.ts` |
+
+Sections are in `components/sections/`; the shared motion layer is in `components/motion/` and `lib/motion.ts`.
+
+## Running locally
+
 ```bash
 npm install --legacy-peer-deps
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # production build, also type-checks
 ```
 
-Visit [http://localhost:3000](http://localhost:3000)
+Built with Next.js 14, TypeScript, Tailwind CSS and Framer Motion. Deployed on Vercel from `main`.
 
 ## Contact
-- Email: nora@youtiva.com
-- LinkedIn: [Nora Ekramy](https://www.linkedin.com/in/nora-ekramy-89b2681b4)
 
-## ✨ Features
-
-- **Modern Design**: Built with Next.js 14 and Tailwind CSS
-- **Responsive**: Optimized for all devices and screen sizes
-- **Interactive**: Smooth animations and engaging user experience
-- **Fast**: Optimized for performance and SEO
-- **Accessible**: Built with accessibility best practices
-
-## 🛠️ Tech Stack
-
-- **Framework**: Next.js 14 (App Router)
-- **Styling**: Tailwind CSS
-- **UI Components**: shadcn/ui + Radix UI
-- **Icons**: Lucide React
-- **Typography**: Inter font
-- **Deployment**: Vercel
-
-## 🎯 Sections
-
-- **Hero**: Professional introduction with animated elements
-- **Projects**: Showcase of AI/ML projects with detailed case studies
-- **Publications**: Research papers and conference presentations
-- **Experience**: Professional background and achievements
-- **Blog**: Technical articles and insights
-- **Contact**: Professional contact information
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 18+ 
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/noraekramy.git
-cd noraekramy
-```
-
-2. Install dependencies:
-```bash
-npm install --legacy-peer-deps
-```
-
-3. Run the development server:
-```bash
-npm run dev
-```
-
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## 📁 Project Structure
-
-```
-noraekramy/
-├── app/                    # Next.js App Router
-│   ├── blog/              # Blog posts
-│   ├── projects/          # Project showcases
-│   ├── layout.tsx         # Root layout
-│   └── page.tsx           # Homepage
-├── components/            # React components
-│   ├── sections/          # Page sections
-│   └── ui/               # UI components
-├── public/               # Static assets
-│   ├── images/           # Images
-│   └── files/            # Downloadable files
-└── styles/               # Global styles
-```
-
-## 🎨 Color Theme
-
-The portfolio uses a consistent purple-indigo-blue gradient theme:
-- **Background**: `from-slate-950 via-purple-950 to-indigo-950`
-- **Text Gradients**: `from-purple-400 via-blue-400 to-cyan-400`
-- **Accent Colors**: Purple, Blue, Indigo, Cyan variations
-
-## 📱 Responsive Design
-
-- **Mobile First**: Optimized for mobile devices
-- **Tablet**: Enhanced layout for medium screens
-- **Desktop**: Full-featured experience for large screens
-
-## 🔧 Customization
-
-To customize the portfolio for your own use:
-
-1. Update personal information in `components/sections/`
-2. Replace images in `public/images/`
-3. Modify color scheme in `tailwind.config.ts`
-4. Add your own projects in `app/projects/`
-5. Update blog content in `app/blog/`
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome!
-
-## 📞 Contact
-
-**Nora Ekramy**
-- Email: nora@youtiva.com
-- LinkedIn: [Nora Ekramy](https://www.linkedin.com/in/nora-ekramy-89b2681b4)
-- GitHub: [noraekramy](https://github.com/noraekramy)
-
----
-
-⭐ Star this repository if you found it helpful! 
+[nora@youtiva.com](mailto:nora@youtiva.com) · [LinkedIn](https://www.linkedin.com/in/nora-ekramy-89b2681b4) · [GitHub](https://github.com/noora-ekramy)
