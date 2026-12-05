@@ -363,22 +363,19 @@ export default function HeroSection() {
                 transition={{ duration: 1.1, ease: ease.out, delay: beat.photo }}
                 className="relative z-20 group"
               >
-                <div className="transition-transform duration-700 hover:scale-105">
-                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/25 via-blue-500/15 to-cyan-500/25 rounded-3xl mix-blend-overlay" />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500/20 via-transparent to-violet-500/20 rounded-3xl mix-blend-soft-light" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-purple-400/30 to-blue-400/30 rounded-3xl blur-lg group-hover:blur-xl transition-all duration-500" />
-
+                {/* The photo is shown as taken: no colour filters or tint overlays.
+                    Only the soft glow sits behind it. */}
+                <div className="relative mx-auto w-[82%] transition-transform duration-700 hover:scale-[1.03]">
+                  <div className="absolute -inset-2 bg-gradient-to-r from-purple-400/30 to-blue-400/30 rounded-[2rem] blur-xl group-hover:blur-2xl transition-all duration-500" />
                   <Image
-                    src="/images/profile-enhanced.png"
+                    src="/images/nora.jpg"
                     alt="Nora Ekramy"
-                    width={1024}
-                    height={930}
-                    sizes="(min-width: 1024px) 512px, (min-width: 768px) 448px, 384px"
-                    className="w-full h-auto object-cover relative z-10 filter contrast-115 brightness-110 saturate-110 drop-shadow-2xl"
+                    width={460}
+                    height={460}
+                    sizes="(min-width: 1024px) 420px, (min-width: 768px) 368px, 315px"
+                    className="relative z-10 w-full h-auto rounded-3xl ring-1 ring-white/20 shadow-2xl shadow-purple-950/60"
                     priority
                   />
-
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-500/5 to-blue-500/10 rounded-3xl z-20 pointer-events-none" />
                 </div>
               </motion.div>
 

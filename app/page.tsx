@@ -22,7 +22,7 @@ const personJsonLd = {
   alternateName: site.name,
   jobTitle: site.role,
   url: site.url,
-  image: `${site.url}/images/profile-enhanced.png`,
+  image: `${site.url}/images/nora.jpg`,
   worksFor: { "@type": "Organization", name: roles[0].company },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Ain Shams University" },
   sameAs: [site.links.github, site.links.linkedin, site.links.kaggle, site.links.researchgate],
