@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  images: {
+    // 90 is used for the hero photo, where compression shows on faces.
+    qualities: [75, 90],
+  },
   async redirects() {
     return [
       {
