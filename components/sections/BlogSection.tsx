@@ -2,7 +2,6 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { BookOpen, Calendar, ArrowRight, MessageCircle, Sparkles } from "lucide-react"
 import Link from "next/link"
 import { motion, useReducedMotion } from "framer-motion"
@@ -56,7 +55,7 @@ function PostCard({ post, index }: { post: (typeof posts)[number]; index: number
   })
 
   return (
-    <Link href={`/writing/${post.slug}`} className="w-full group focus:outline-none">
+    <Link href={`/writing/${post.slug}`} className="w-full group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400">
       <Card
         className={`bg-slate-800/50 border-slate-700/50 ${style.hoverBorder} transition-all duration-500 group-hover:-translate-y-2 group-hover:bg-slate-800/70 group-focus-visible:-translate-y-2 cursor-pointer overflow-hidden h-full`}
       >
@@ -89,10 +88,12 @@ function PostCard({ post, index }: { post: (typeof posts)[number]; index: number
         </CardHeader>
         <CardContent>
           <motion.div {...beat(3)}>
-            <Button variant="ghost" size="sm" className={`${style.button} w-full justify-center transition-colors`}>
-              Read More
+            <span
+              className={`${style.button} flex h-9 w-full items-center justify-center rounded-md text-sm font-medium transition-colors group-hover:bg-white/5`}
+            >
+              Read the essay
               <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
-            </Button>
+            </span>
           </motion.div>
         </CardContent>
       </Card>

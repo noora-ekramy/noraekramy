@@ -1,36 +1,14 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { Brain, ArrowRight, Menu, X, Github, Linkedin, Mail } from "lucide-react"
+import { Brain, ArrowRight, Menu, X, Mail } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion"
 import ScrollProgress from "@/components/motion/ScrollProgress"
 import { duration, ease } from "@/lib/motion"
-
-// Custom Kaggle icon component since it's not in lucide-react
-const KaggleIcon = ({ className }: { className?: string }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    className={className}
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.336"/>
-  </svg>
-)
-
-// Custom ResearchGate icon component
-const ResearchGateIcon = ({ className }: { className?: string }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    className={className}
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 19a1 1 0 0 1-2 0v-5.5a1 1 0 0 1 2 0zm-.5-7.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm9.5 7.5a1 1 0 0 1-2 0v-2.5c0-1.38-1.12-2.5-2.5-2.5s-2.5 1.12-2.5 2.5V19a1 1 0 0 1-2 0v-2.5c0-2.48 2.02-4.5 4.5-4.5s4.5 2.02 4.5 4.5z"/>
-  </svg>
-)
+import { socials, linkTarget } from "@/components/SocialLinks"
+import { site } from "@/content/site"
 
 const navItems = ["About", "Projects", "Open Source", "Publications", "Experience", "Blog"]
 
@@ -105,7 +83,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+        <nav aria-label="Sections" className="hidden md:flex items-center space-x-1 lg:space-x-2">
           {navItems.map((item) => {
             const id = sectionId(item)
             const isActive = active === id
@@ -141,47 +119,25 @@ export default function Header() {
         <div className="flex items-center space-x-2 md:space-x-4">
           {/* Social Links - Desktop Only */}
           <div className="hidden lg:flex items-center space-x-3">
-            <Link
-              href="https://github.com/noora-ekramy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-purple-400 transition-all duration-300 hover:scale-125"
-              title="GitHub"
-            >
-              <Github className="h-5 w-5" />
-            </Link>
-            <Link
-              href="https://www.linkedin.com/in/nora-ekramy-89b2681b4"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-blue-400 transition-all duration-300 hover:scale-125"
-              title="LinkedIn"
-            >
-              <Linkedin className="h-5 w-5" />
-            </Link>
-            <Link
-              href="https://www.kaggle.com/noraekramy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-cyan-400 transition-all duration-300 hover:scale-125"
-              title="Kaggle"
-            >
-              <KaggleIcon className="h-5 w-5" />
-            </Link>
-            <Link
-              href="mailto:nora@youtiva.com"
-              className="text-gray-400 hover:text-indigo-400 transition-all duration-300 hover:scale-125"
-              title="Email"
-            >
-              <Mail className="h-5 w-5" />
-            </Link>
+            {socials.map(({ label, href, icon: Icon, hover }) => (
+              <a
+                key={label}
+                href={href}
+                {...linkTarget(href)}
+                aria-label={label}
+                title={label}
+                className={`text-gray-400 ${hover} transition-all duration-300 hover:scale-125`}
+              >
+                <Icon className="h-5 w-5" />
+              </a>
+            ))}
           </div>
 
           <Button
             asChild
             className="hidden sm:flex relative overflow-hidden bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-4 md:px-6 py-2 md:py-3 h-auto rounded-xl shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-all duration-300 hover:scale-105 text-sm md:text-base"
           >
-            <a href="mailto:nora@youtiva.com">
+            <a href={site.links.email}>
               <span className="relative z-10 flex items-center">
                 <span className="hidden md:inline">Contact Me</span>
                 <span className="md:hidden">Contact</span>
@@ -195,6 +151,9 @@ export default function Header() {
             variant="ghost"
             size="sm"
             className="md:hidden text-white p-2"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-nav"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -207,13 +166,14 @@ export default function Header() {
       {isMenuOpen && (
         <motion.div
           key="mobile-nav"
+          id="mobile-nav"
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: duration.fast, ease: ease.inOut }}
           className="md:hidden overflow-hidden border-t border-white/10 bg-slate-950/95 backdrop-blur-xl"
         >
-          <nav className="container px-4 py-4 space-y-3 mx-auto">
+          <nav aria-label="Sections" className="container px-4 py-4 space-y-3 mx-auto">
             {navItems.map((item) => (
               <a
                 key={item}
@@ -231,7 +191,7 @@ export default function Header() {
                 asChild
                 className="w-full h-auto bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold py-3 rounded-xl shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-all duration-300"
               >
-                <a href="mailto:nora@youtiva.com" onClick={() => setIsMenuOpen(false)}>
+                <a href={site.links.email} onClick={() => setIsMenuOpen(false)}>
                   <span className="flex items-center justify-center">
                     Contact Me
                     <Mail className="ml-2 h-4 w-4" />
@@ -242,40 +202,18 @@ export default function Header() {
             
             {/* Mobile Social Links */}
             <div className="flex items-center justify-center space-x-6 pt-4 border-t border-white/10">
-              <Link
-                href="https://github.com/noora-ekramy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-purple-400 transition-all duration-300"
-                title="GitHub"
-              >
-                <Github className="h-6 w-6" />
-              </Link>
-              <Link
-                href="https://www.linkedin.com/in/nora-ekramy-89b2681b4"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-blue-400 transition-all duration-300"
-                title="LinkedIn"
-              >
-                <Linkedin className="h-6 w-6" />
-              </Link>
-              <Link
-                href="https://www.kaggle.com/noraekramy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-cyan-400 transition-all duration-300"
-                title="Kaggle"
-              >
-                <KaggleIcon className="h-6 w-6" />
-              </Link>
-              <Link
-                href="mailto:nora@youtiva.com"
-                className="text-gray-400 hover:text-indigo-400 transition-all duration-300"
-                title="Email"
-              >
-                <Mail className="h-6 w-6" />
-              </Link>
+              {socials.map(({ label, href, icon: Icon, hover }) => (
+                <a
+                  key={label}
+                  href={href}
+                  {...linkTarget(href)}
+                  aria-label={label}
+                  title={label}
+                  className={`text-gray-400 ${hover} transition-all duration-300`}
+                >
+                  <Icon className="h-6 w-6" />
+                </a>
+              ))}
             </div>
           </nav>
         </motion.div>

@@ -2,7 +2,6 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { Brain, Code, Bot, ArrowRight, FileSearch, Phone, Scale } from "lucide-react"
 import Link from "next/link"
 import { caseStudies } from "@/content/work"
@@ -133,16 +132,13 @@ export default function ProjectsSection() {
                               </Badge>
                             ))}
                           </div>
-                          <div className="flex justify-center">
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className={`${visual.button} w-full justify-center text-sm transition-colors`}
-                            >
-                              Read case study
-                              <ArrowRight className="w-3 h-3 md:w-4 md:h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
-                            </Button>
-                          </div>
+                          {/* A styled span, not a <button>: the whole card is already the link. */}
+                          <span
+                            className={`${visual.button} flex h-9 w-full items-center justify-center rounded-md text-sm font-medium transition-colors group-hover:bg-white/5`}
+                          >
+                            Read case study
+                            <ArrowRight className="w-3 h-3 md:w-4 md:h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
+                          </span>
                         </CardContent>
                       </Card>
                     </Link>

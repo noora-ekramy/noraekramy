@@ -3,7 +3,7 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { BookOpen, ExternalLink, Award, Download } from "lucide-react"
+import { ArrowRight, BookOpen, ExternalLink, Award, Download } from "lucide-react"
 import Link from "next/link"
 import { motion, useReducedMotion } from "framer-motion"
 import { publication } from "@/content/site"
@@ -136,24 +136,33 @@ export default function PublicationsSection() {
                   </StaggerItem>
                   <StaggerItem>
                     <div className="flex items-center flex-wrap gap-3">
-                      <Link href={publication.pdfPath} target="_blank" rel="noopener noreferrer" className="group">
-                        <Button
-                          size="sm"
-                          className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white transition-transform duration-300 group-hover:-translate-y-0.5"
-                        >
+                      <Button
+                        asChild
+                        size="sm"
+                        className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white transition-transform duration-300 hover:-translate-y-0.5"
+                      >
+                        <a href={publication.pdfPath} target="_blank" rel="noopener noreferrer">
                           <Download className="w-4 h-4 mr-2" />
                           Download PDF
-                        </Button>
-                      </Link>
-                      <Link href={publication.doiUrl} target="_blank" rel="noopener noreferrer" className="group">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="border-blue-500/50 text-blue-400 hover:text-blue-300 hover:bg-blue-500/10 transition-transform duration-300 group-hover:-translate-y-0.5"
-                        >
+                        </a>
+                      </Button>
+                      <Button
+                        asChild
+                        variant="outline"
+                        size="sm"
+                        className="border-blue-500/50 bg-transparent text-blue-400 hover:text-blue-300 hover:bg-blue-500/10 transition-transform duration-300 hover:-translate-y-0.5"
+                      >
+                        <a href={publication.doiUrl} target="_blank" rel="noopener noreferrer">
                           <ExternalLink className="w-4 h-4 mr-2" />
                           View DOI
-                        </Button>
+                        </a>
+                      </Button>
+                      <Link
+                        href="/projects/neurophone-bci"
+                        className="inline-flex items-center text-sm text-purple-300 hover:text-purple-200 underline-offset-4 hover:underline"
+                      >
+                        Project details
+                        <ArrowRight className="w-4 h-4 ml-1" />
                       </Link>
                     </div>
                   </StaggerItem>

@@ -9,7 +9,8 @@ export const site = {
   name: "Nora Ekramy",
   fullName: "Nora Ekramy Mohammed",
   role: "Applied AI Engineer",
-  url: "https://noraekramy.com",
+  /** Canonical origin. The bare domain redirects here, so links and metadata use it. */
+  url: "https://www.noraekramy.com",
   email: "nora@youtiva.com",
 
   // Two-sentence technical statement. Used on the home page and in metadata.
@@ -23,6 +24,8 @@ export const site = {
     github: "https://github.com/noora-ekramy",
     linkedin: "https://www.linkedin.com/in/nora-ekramy-89b2681b4",
     kaggle: "https://www.kaggle.com/noraekramy",
+    researchgate: "https://www.researchgate.net/profile/Nora-Ekramy",
+    upwork: "https://www.upwork.com/freelancers/~018ce771972a601739",
     email: "mailto:nora@youtiva.com",
   },
 

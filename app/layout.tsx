@@ -1,9 +1,14 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import "./globals.css"
 import MotionProvider from "@/components/motion/MotionProvider"
+import { site } from "@/content/site"
+import { openGraphBase, twitterBase } from "@/lib/seo"
+
+const description =
+  "Applied AI engineer and Co-Founder at Youtiva. Building production AI systems with evaluation and human review."
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://noraekramy.com"),
+  metadataBase: new URL(site.url),
   title: {
     default: "Nora Ekramy — Applied AI Engineer",
     template: "%s — Nora Ekramy",
@@ -19,32 +24,30 @@ export const metadata: Metadata = {
     "Document intelligence",
     "AI evaluation",
   ],
-  authors: [{ name: "Nora Ekramy Mohammed", url: "https://noraekramy.com" }],
+  authors: [{ name: site.fullName, url: site.url }],
   creator: "Nora Ekramy",
-  robots: "index, follow",
+  // No site-wide canonical here: it would be inherited by every page and tell
+  // search engines that each case study is a copy of the home page.
   openGraph: {
-    title: "Nora Ekramy — Applied AI Engineer",
-    description:
-      "Applied AI engineer and Co-Founder at Youtiva. Building production AI systems with evaluation and human review.",
-    url: "https://noraekramy.com",
-    siteName: "Nora Ekramy",
+    ...openGraphBase,
     type: "website",
-    locale: "en_US",
-    images: [{ url: "/images/profile-enhanced.png", alt: "Nora Ekramy" }],
+    url: "/",
+    title: "Nora Ekramy — Applied AI Engineer",
+    description,
   },
   twitter: {
-    card: "summary_large_image",
+    ...twitterBase,
     title: "Nora Ekramy — Applied AI Engineer",
-    description:
-      "Applied AI engineer and Co-Founder at Youtiva. Building production AI systems with evaluation and human review.",
-    images: ["/images/profile-enhanced.png"],
-  },
-  alternates: {
-    canonical: "https://noraekramy.com",
+    description,
   },
   icons: {
     icon: "/favicon.svg",
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#020617",
+  colorScheme: "dark",
 }
 
 export default function RootLayout({
@@ -55,6 +58,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-slate-950"
+        >
+          Skip to content
+        </a>
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

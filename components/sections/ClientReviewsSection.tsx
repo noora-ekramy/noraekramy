@@ -9,6 +9,7 @@ import { Star, Calendar, User, ChevronDown, ChevronUp, Award } from "lucide-reac
 import Link from "next/link"
 import { Stagger, StaggerItem } from "@/components/motion/Reveal"
 import { duration, ease } from "@/lib/motion"
+import { site } from "@/content/site"
 
 const reviews = [
   {
@@ -217,7 +218,7 @@ export default function ClientReviewsSection() {
         <p className="text-center text-sm text-gray-500 mt-10">
           More context on{" "}
           <Link
-            href="https://www.upwork.com/freelancers/~018ce771972a601739"
+            href={site.links.upwork}
             target="_blank"
             rel="noopener noreferrer"
             className="text-gray-400 underline underline-offset-4 hover:text-white transition-colors"

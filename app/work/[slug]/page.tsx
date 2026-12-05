@@ -1,42 +1,37 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import Link from "next/link"
-import { ArrowLeft } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
-import BackgroundElements from "@/components/BackgroundElements"
+import PageShell, { MoreLinks } from "@/components/PageShell"
+import { pageMetadata } from "@/lib/seo"
 import { caseStudies, getCaseStudy } from "@/content/work"
+
+type Props = { params: Promise<{ slug: string }> }
 
 export function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.slug }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const study = getCaseStudy(params.slug)
+export const dynamicParams = false
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const study = getCaseStudy((await params).slug)
   if (!study) return {}
-  return { title: `${study.title} — Nora Ekramy`, description: study.summary }
+  return pageMetadata({
+    path: `/work/${study.slug}`,
+    title: study.title,
+    description: study.hook,
+    article: {},
+  })
 }
 
-export default function CaseStudyPage({ params }: { params: { slug: string } }) {
-  const study = getCaseStudy(params.slug)
+export default async function CaseStudyPage({ params }: Props) {
+  const study = getCaseStudy((await params).slug)
   if (!study) notFound()
+  const others = caseStudies.filter((s) => s.slug !== study.slug)
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-indigo-950 overflow-x-hidden">
-      <BackgroundElements />
-      <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
-        <div className="container flex h-20 items-center justify-between px-4 md:px-6 mx-auto">
-          <Link href="/#projects" className="flex items-center space-x-2 text-white hover:text-purple-400 transition-colors">
-            <ArrowLeft className="h-5 w-5" />
-            <span>Back to Work</span>
-          </Link>
-          <div className="text-2xl font-bold bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
-            Nora Ekramy
-          </div>
-        </div>
-      </header>
-
-      <main className="relative container px-4 md:px-6 py-16 mx-auto">
+    <PageShell back={{ href: "/#projects", label: "All work" }}>
         <div className="max-w-4xl mx-auto">
           <div className="text-center space-y-6 mb-16">
             <Badge variant="outline" className="border-purple-500/30 text-purple-300 px-4 py-2">
@@ -117,9 +112,13 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
               </ul>
             </Section>
           </div>
+
+          <MoreLinks
+            title="Other case studies"
+            items={others.map((s) => ({ href: `/work/${s.slug}`, title: s.title, blurb: s.hook }))}
+          />
         </div>
-      </main>
-    </div>
+    </PageShell>
   )
 }
 
