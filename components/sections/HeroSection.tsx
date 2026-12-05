@@ -370,8 +370,8 @@ export default function HeroSection() {
                   <Image
                     src="/images/nora.jpg"
                     alt="Nora Ekramy"
-                    width={1108}
-                    height={1108}
+                    width={1254}
+                    height={1254}
                     quality={90}
                     sizes="(min-width: 1024px) 420px, (min-width: 768px) 368px, 315px"
                     className="relative z-10 w-full h-auto rounded-3xl ring-1 ring-white/20 shadow-2xl shadow-purple-950/60"
